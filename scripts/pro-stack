@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+CMD="${1:-check}"
+
+case "$CMD" in
+  check)
+    echo "=== 1. System Binaries ==="
+    for bin in blender ffmpeg convert pandoc sqlite3 dot gh ruff uv node docker python3 yt-dlp edge-tts manim streamlit datasette; do
+      if command -v "$bin" >/dev/null 2>&1; then
+        printf "  [OK] %-12s -> %s\n" "$bin" "$(command -v "$bin")"
+      else
+        printf "  [MISSING] %s\n" "$bin"
+      fi
+    done
+
+    echo ""
+    echo "=== 2. Python Core Stack ==="
+    python3 -c "
+pkgs = [
+  'pandas','polars','duckdb','numpy','scipy','sklearn','statsmodels',
+  'matplotlib','seaborn','plotly','openpyxl','trimesh','PIL',
+  'youtube_transcript_api','faster_whisper','markitdown','rank_bm25',
+  'manim','streamlit','datasette','rich','typer',
+  'pypdf','pdfplumber','pptx','docx',
+  'pytest','mypy','httpx','fastapi','pydantic','tiktoken','mcp','google.genai','openai','huggingface_hub'
+]
+missing = []
+for p in pkgs:
+    try:
+        __import__(p)
+    except Exception:
+        missing.append(p)
+print(f'  [OK] {len(pkgs)-len(missing)}/{len(pkgs)} Python libraries ready' + (f' (missing: {missing})' if missing else ''))
+"
+
+    echo ""
+    echo "=== 3. Active Persistent Antigravity Skills ==="
+    if [ -d "$HOME/.gemini/skills" ]; then
+      ls -1 "$HOME/.gemini/skills" | sed 's/^/  - /'
+    fi
+
+    echo ""
+    echo "=== 4. Cloned GitHub Repos (~/tools) ==="
+    for d in "$HOME/tools/blender-mcp" "$HOME/tools/mcp-servers" "$HOME/tools/repos"/*; do
+      [ -d "$d" ] && echo "  - $(basename "$d") ($d)"
+    done
+    ;;
+  mcp)
+    cat "$HOME/tools/mcp_config.desktop.json"
+    ;;
+  bootstrap)
+    bash "$HOME/tools/bootstrap_stack.sh"
+    ;;
+  *)
+    echo "Usage: pro-stack {check|mcp|bootstrap}"
+    exit 1
+    ;;
+esac
