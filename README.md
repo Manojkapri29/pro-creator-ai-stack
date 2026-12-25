@@ -8,8 +8,9 @@ A complete, one-command open-source setup for **Data Analysts, Software Engineer
 
 | Path | Description |
 | :--- | :--- |
-| [`AGENTS.md`](./AGENTS.md) | Master multi-role orchestration playbook & quality gates |
-| [`skills/`](./skills/) | **19 ready-to-use Agent Skills** (`SKILL.md`) covering Data, SWE, React, Remotion, Blender 3D, YouTube, AI/MCP, Superpowers TDD/Debugging/Verification, Office Docs, Diagrams & Trend Research |
+| [`AGENTS.md`](./AGENTS.md) | Master AI Company OS & multi-role orchestration playbook + quality gates |
+| [`company-os/`](./company-os/) | **4-Tier AI Company Operating System** (`COMPANY_CHARTER.md`, `ORG_CHART.json`, `STARTUP_LAUNCH_PLAYBOOK.md`) — 14 agents from CEO → 5 VPs → 8 Specialists |
+| [`skills/`](./skills/) | **20 ready-to-use Agent Skills** (`SKILL.md`) covering Company OS, Data, SWE, React, Remotion, Blender 3D, YouTube, AI/MCP, Superpowers TDD/Debugging/Verification, Office Docs, Diagrams & Trend Research |
 | [`scripts/bootstrap_stack.sh`](./scripts/bootstrap_stack.sh) | One-command Linux installer for Blender, FFmpeg, Manim, DuckDB, Polars, `yt-dlp`, `edge-tts`, `faster-whisper`, Streamlit, Datasette, FastAPI, MCP SDK + **11 top GitHub repos** |
 | [`scripts/pro-stack`](./scripts/pro-stack) | Health-check CLI (`pro-stack check`, `pro-stack mcp`, `pro-stack bootstrap`) |
 | [`config/mcp_config.desktop.json`](./config/mcp_config.desktop.json) | Plug-and-play desktop MCP configuration (Blender MCP, Fetch, Git, Memory, Sequential Thinking, Filesystem) |

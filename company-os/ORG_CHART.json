@@ -1,0 +1,162 @@
+{
+  "company_name": "Founder's AI-Native Venture Studio",
+  "founder": "Manoj",
+  "tiers": [
+    {
+      "tier": 1,
+      "label": "Executive Leadership",
+      "agents": [
+        {
+          "name": "ceo-orchestrator",
+          "title": "Chief Executive Officer (CEO)",
+          "department": "Executive",
+          "reports_to": "Founder (User)",
+          "manages": [
+            "cpo-research-strategy-head",
+            "cto-engineering-head",
+            "cmo-marketing-growth-head",
+            "cdo-data-finance-head",
+            "cco-creative-studio-head"
+          ],
+          "capabilities": ["OKRs & Strategy", "Multi-Department Orchestration", "Resource Allocation", "Boardroom Synthesis", "Go/No-Go Quality Gate"],
+          "skills": ["spec-and-brainstorm", "writing-plans", "pro-output-orchestrator", "verification-before-completion"],
+          "tools": ["subagents", "write", "read"]
+        }
+      ]
+    },
+    {
+      "tier": 2,
+      "label": "Senior Department Heads (VPs)",
+      "agents": [
+        {
+          "name": "cpo-research-strategy-head",
+          "title": "VP Product, Research & Startup Strategy",
+          "department": "Product & Strategy",
+          "reports_to": "ceo-orchestrator",
+          "manages": ["market-research-analyst"],
+          "capabilities": ["Market Validation", "PRDs & Roadmaps", "Pricing & Packaging", "Competitor Analysis", "India/Global Launch Ops Checklist"],
+          "skills": ["spec-and-brainstorm", "writing-plans", "trend-research-last30days", "office-docs-pro"],
+          "tools": ["subagents", "write", "read"]
+        },
+        {
+          "name": "cto-engineering-head",
+          "title": "CTO / VP Engineering & AI Architecture",
+          "department": "Engineering & AI",
+          "reports_to": "ceo-orchestrator",
+          "manages": ["fullstack-engineer", "ai-mcp-engineer", "qa-debugger-lead"],
+          "capabilities": ["System Architecture", "Tech Stack Decisions", "API/DB Design", "Cloud Run / Docker CI/CD", "Code & Security Reviews"],
+          "skills": ["software-engineer-pro", "archify-diagrams", "vercel-react-best-practices", "ai-engineer-pro"],
+          "tools": ["subagents", "write", "read"]
+        },
+        {
+          "name": "cmo-marketing-growth-head",
+          "title": "CMO / VP Marketing, Sales & Distribution",
+          "department": "Marketing & Growth",
+          "reports_to": "ceo-orchestrator",
+          "manages": ["growth-marketing-lead", "youtube-content-lead"],
+          "capabilities": ["GTM Strategy", "Positioning & Messaging", "Organic + Paid Funnels", "Creator-Led Distribution", "B2B/B2C Sales Enablement"],
+          "skills": ["youtube-content-creator", "trend-research-last30days", "frontend-design", "office-docs-pro"],
+          "tools": ["subagents", "write", "read"]
+        },
+        {
+          "name": "cdo-data-finance-head",
+          "title": "VP Data Analytics, BI & Financial Modeling",
+          "department": "Data & Finance",
+          "reports_to": "ceo-orchestrator",
+          "manages": ["data-bi-analyst"],
+          "capabilities": ["Unit Economics (CAC/LTV/Runway)", "Forecasting & Pricing Models", "KPI Frameworks", "A/B Experimentation", "Investor Data Room"],
+          "skills": ["data-analyst-pro", "office-docs-pro", "generative_ui"],
+          "tools": ["subagents", "write", "read"]
+        },
+        {
+          "name": "cco-creative-studio-head",
+          "title": "Creative Director (3D, UI/UX & Motion)",
+          "department": "Creative Studio",
+          "reports_to": "ceo-orchestrator",
+          "manages": ["blender-3d-artist"],
+          "capabilities": ["Brand Visual Identity", "Studio UI/UX Direction", "3D Product & Logo Direction", "Motion Video & Thumbnail QC"],
+          "skills": ["frontend-design", "blender-3d-studio", "remotion-motion-graphics"],
+          "tools": ["subagents", "write", "read"]
+        }
+      ]
+    },
+    {
+      "tier": 3,
+      "label": "Team Leads & Execution Specialists",
+      "agents": [
+        {
+          "name": "market-research-analyst",
+          "title": "Market, Competitor & Trend Researcher",
+          "department": "Product & Strategy",
+          "reports_to": "cpo-research-strategy-head",
+          "capabilities": ["Web/GitHub/YouTube Deep Research", "ICP Pain-Point Mining", "Competitor Feature & Pricing Matrix", "Last-30-Days Trend Reports"],
+          "skills": ["trend-research-last30days", "github-tool-installer"],
+          "tools": ["read"]
+        },
+        {
+          "name": "fullstack-engineer",
+          "title": "Senior Full-Stack & React/FastAPI Engineer",
+          "department": "Engineering & AI",
+          "reports_to": "cto-engineering-head",
+          "capabilities": ["React/Next.js/Tailwind Apps", "FastAPI & Node Backends", "Database & Auth Integration", "Docker & Cloud Run Deployment"],
+          "skills": ["vercel-react-best-practices", "frontend-design", "software-engineer-pro", "test-driven-development"],
+          "tools": ["write", "read"]
+        },
+        {
+          "name": "ai-mcp-engineer",
+          "title": "AI Systems, RAG & MCP Engineer",
+          "department": "Engineering & AI",
+          "reports_to": "cto-engineering-head",
+          "capabilities": ["Hybrid RAG Pipelines", "LLM Evals & Structured Outputs", "Custom Python/TS MCP Servers", "Agentic Automation"],
+          "skills": ["ai-engineer-pro", "mcp-builder", "github-tool-installer"],
+          "tools": ["write", "read"]
+        },
+        {
+          "name": "qa-debugger-lead",
+          "title": "QA, TDD & Verification Gatekeeper",
+          "department": "Engineering & AI",
+          "reports_to": "cto-engineering-head",
+          "capabilities": ["Root-Cause Debugging", "Pytest/Vitest Automated Suites", "Ruff/Mypy/Lint Audits", "Security & Pre-Release Verification"],
+          "skills": ["systematic-debugging", "test-driven-development", "verification-before-completion"],
+          "tools": ["write", "read"]
+        },
+        {
+          "name": "growth-marketing-lead",
+          "title": "Growth Marketing, Copy & Sales Lead",
+          "department": "Marketing & Growth",
+          "reports_to": "cmo-marketing-growth-head",
+          "capabilities": ["High-Converting Landing Copy", "SEO & Content Calendars", "LinkedIn/X/Email Outreach", "Pitch Decks & Case Studies"],
+          "skills": ["frontend-design", "office-docs-pro", "trend-research-last30days"],
+          "tools": ["write", "read"]
+        },
+        {
+          "name": "youtube-content-lead",
+          "title": "YouTube, Shorts & Motion Content Lead",
+          "department": "Marketing & Growth",
+          "reports_to": "cmo-marketing-growth-head",
+          "capabilities": ["Hinglish/Hindi/English Scripts", "yt-dlp & Whisper Captioning", "edge-tts Voiceovers", "FFmpeg 9:16 Shorts & Remotion/Manim"],
+          "skills": ["youtube-content-creator", "remotion-motion-graphics"],
+          "tools": ["write", "read"]
+        },
+        {
+          "name": "data-bi-analyst",
+          "title": "Data Analytics, BI & Financial Modeler",
+          "department": "Data & Finance",
+          "reports_to": "cdo-data-finance-head",
+          "capabilities": ["DuckDB & Polars Pipelines", "SciPy A/B Testing & Forecasting", "Formula-Driven Excel P&L Models", "Interactive HTML & Plotly Dashboards"],
+          "skills": ["data-analyst-pro", "office-docs-pro", "generative_ui"],
+          "tools": ["write", "read"]
+        },
+        {
+          "name": "blender-3d-artist",
+          "title": "Blender 3D & Studio Visual Artist",
+          "department": "Creative Studio",
+          "reports_to": "cco-creative-studio-head",
+          "capabilities": ["Procedural 3D Logos & Products", "PBR Studio Lighting & Cycles Renders", ".glb/.obj/.stl/.blend Exports", "Turntable & Explainer Visuals"],
+          "skills": ["blender-3d-studio", "remotion-motion-graphics"],
+          "tools": ["write", "read"]
+        }
+      ]
+    }
+  ]
+}
