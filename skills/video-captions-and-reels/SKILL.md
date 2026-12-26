@@ -7,6 +7,14 @@ description: Talking-head Reels, YouTube Shorts, and TikTok editing workflow ins
 
 Use this skill whenever turning raw talking-head footage or long-form YouTube videos into high-retention 9:16 Reels/Shorts with word-synced animated captions.
 
+## 0. Automatic Style Selection (Auto-Pick Best Style Per Video)
+When the user does not specify an editing style, automatically inspect the footage/topic and apply the highest-retention matching style:
+- **Tech / AI / Data Breakdown (Shorts/Reels)** → **Clean OS / Data Story** (sharp kinetic callout cards, punch-in zooms on hooks, high-contrast cyan/yellow word-highlight captions, crisp UI pops/whooshes).
+- **Podcast / Storytelling / Opinion / Hinglish Vlog** → **Face RESULT / Editorial** (warm filmic color grade + subtle grain, two-tier bold captions placed cleanly away from the face, `-14 LUFS` voice + ducked ambient BGM).
+- **Coding / Dashboard / Screen Tutorial** → **Tech Tutorial Pro** (`auto-editor` dead-air removal, bottom-right facecam PiP, speed ramps on loading/install waits, zoom focus on key code/charts).
+- **Startup / Product Launch / Promo** → **Launch / Cinematic HUD** (Blender 3D hero visual + Remotion/Manim beat-synced motion graphics + high-contrast color grade + energetic cuts).
+- **Concept / Math / System Explainer** → **Whiteboard / Vector Explainer** (Manim/SVG animated diagrams synced to voiceover beats).
+
 ## 1. End-to-End Reel/Short Pipeline
 1. **Normalize & Inspect Raw Footage**:
    - Conform to `1080x1920`, `30 fps`, `-14 LUFS` audio; inspect a contact sheet (`tile=4x3`) via `view_file` to locate the speaker's face & safe caption zone (middle 75% vertical band; never cover the chin/eyes or bottom platform UI).

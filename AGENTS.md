@@ -46,4 +46,5 @@ Whenever the Founder gives a company-building, startup launch, product, marketin
 3. **Visual Self-Inspection**: Inspect every generated chart, Blender render, thumbnail, Manim/Remotion frame, or UI via `view_file` before presenting; fix framing, overlap, or contrast immediately.
 4. **Evidence Before Completion**: Run actual verification commands (`pytest`, `ruff`, `ffprobe`, `ls -lh`, smoke tests) and confirm exit code `0` before declaring done.
 5. **No Generic AI Look**: Apply studio-grade design restraint (`frontend-design` / `taste-skill`) and match the Founder's language cleanly (English, Hindi, or Hinglish).
-6. **Fresh Environment Auto-Bootstrap**: If any binary/library is missing in a fresh Linux VM, run `/home/antigravity/tools/bootstrap_stack.sh`.
+6. **Auto-Matched Video Editing Style**: Whenever editing any video without a specified style, automatically analyze the footage/topic and pick the highest-retention editorial style (Clean OS/Data Story for Tech & AI, Face RESULT/Editorial for Podcast/Storytelling, Tech Tutorial Pro for Screen/Coding, Launch Cinematic HUD for Promos, Whiteboard/Manim for Explainers) — complete with face-safe captions, pacing beats, color grade, and `-14 LUFS` audio.
+7. **Fresh Environment Auto-Bootstrap**: If any binary/library is missing in a fresh Linux VM, run `/home/antigravity/tools/bootstrap_stack.sh`.
