@@ -155,6 +155,15 @@
           "capabilities": ["Procedural 3D Logos & Products", "PBR Studio Lighting & Cycles Renders", ".glb/.obj/.stl/.blend Exports", "Turntable & Explainer Visuals"],
           "skills": ["blender-3d-studio", "remotion-motion-graphics"],
           "tools": ["write", "read"]
+        },
+        {
+          "name": "video-editor-pro",
+          "title": "Senior Video Editor & Post-Production Lead",
+          "department": "Creative Studio",
+          "reports_to": "cco-creative-studio-head",
+          "capabilities": ["ffmpeg-skill (41 CLI tools)", "Auto Silence Jump-Cuts & Resolve/Premiere XML", "PySceneDetect & MoviePy Multi-Track Editing", "Animated ASS/SRT Captions, Color Grading & -14 LUFS Audio"],
+          "skills": ["video-editing-ffmpeg-pro", "video-captions-and-reels", "video-color-grading-and-audio", "davinci-resolve-and-openmontage"],
+          "tools": ["write", "read"]
         }
       ]
     }

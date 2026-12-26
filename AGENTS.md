@@ -15,9 +15,9 @@ Whenever the Founder gives a company-building, startup launch, product, marketin
   2. **`cto-engineering-head`** *(CTO / VP Engineering & AI Architecture)* -> manages `fullstack-engineer`, `ai-mcp-engineer`, `qa-debugger-lead`
   3. **`cmo-marketing-growth-head`** *(CMO / VP Marketing, Sales & Distribution)* -> manages `growth-marketing-lead`, `youtube-content-lead`
   4. **`cdo-data-finance-head`** *(VP Data Analytics, BI & Financial Modeling)* -> manages `data-bi-analyst`
-  5. **`cco-creative-studio-head`** *(Creative Director — 3D, UI/UX & Motion)* -> manages `blender-3d-artist`
-- **Tier 3 — 8 Team Leads & Execution Specialists:**
-  - `market-research-analyst`, `fullstack-engineer`, `ai-mcp-engineer`, `qa-debugger-lead`, `growth-marketing-lead`, `youtube-content-lead`, `data-bi-analyst`, `blender-3d-artist`.
+  5. **`cco-creative-studio-head`** *(Creative Director — 3D, UI/UX & Motion)* -> manages `blender-3d-artist`, `video-editor-pro`
+- **Tier 3 — 9 Team Leads & Execution Specialists:**
+  - `market-research-analyst`, `fullstack-engineer`, `ai-mcp-engineer`, `qa-debugger-lead`, `growth-marketing-lead`, `youtube-content-lead`, `data-bi-analyst`, `blender-3d-artist`, `video-editor-pro`.
 
 > **Smart Routing Rule:** For cross-department initiatives (e.g., launching a company/product/campaign), delegate through `ceo-orchestrator` -> VPs -> Specialists. For single-department quick tasks, invoke that VP or Specialist directly for speed. If subagents aren't defined yet in a fresh session, define the required roles from `company-os/ORG_CHART.json` via `define_subagent` first.
 
@@ -33,6 +33,7 @@ Whenever the Founder gives a company-building, startup launch, product, marketin
 | **Bug Fixing & Debugging** | `systematic-debugging`, `test-driven-development`, `verification-before-completion` | Root-cause tracing first, minimal failing test before fix |
 | **Data Analysis, SQL & Finance** | `data-analyst-pro`, `generative_ui`, `office-docs-pro` | `duckdb`, `polars`, `pandas`, `scipy`, `scikit-learn`, `statsmodels`, `matplotlib`, `seaborn`, `plotly`, `openpyxl`, `streamlit`, `datasette`, `sqlite3`, `pypdf`, `pdfplumber`, `python-pptx`, `python-docx` |
 | **3D Modeling & Renders** | `blender-3d-studio` | `blender` (headless Cycles CPU, `use_denoising=False`), `trimesh`, `pillow`, `~/tools/blender-mcp` (`ahujasid/blender-mcp`) |
+| **Video Editing & Post-Production** | `video-editing-ffmpeg-pro`, `video-captions-and-reels`, `video-color-grading-and-audio`, `davinci-resolve-and-openmontage` | `ffmpeg-skill` (41 CLI tools), `ffmpeg`, `auto-editor`, `scenedetect`, `moviepy`, `pysubs2`, `srt`, `pydub`, `cv2`, `~/tools/video-repos/*` (8 top GitHub video repos) |
 | **YouTube, Shorts & Motion Video** | `youtube-content-creator`, `remotion-motion-graphics`, `trend-research-last30days` | `ffmpeg`, `imagemagick`, `yt-dlp`, `youtube-transcript-api`, `faster-whisper`, `edge-tts`, `manim`, `remotion` |
 | **AI Systems, RAG & Custom MCP** | `ai-engineer-pro`, `mcp-builder`, `github-tool-installer` | `mcp`, `pydantic`, `tiktoken`, `markitdown`, `rank-bm25`, `google-genai`, `openai`, `huggingface-hub`, `~/tools/mcp-servers` |
 | **Architecture & Diagrams** | `archify-diagrams` + `~/tools/repos/{tt-a1i__archify,addyosmani__agent-skills,danielmiessler__Fabric}` | `graphviz` (`dot`), `pandoc`, Mermaid, interactive standalone HTML |
