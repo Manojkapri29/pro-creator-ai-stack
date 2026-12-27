@@ -78,7 +78,8 @@ if (-not (Test-Path $OllamaDir)) {
   New-Item -ItemType Directory -Path $OllamaDir -Force | Out-Null
 }
 $RepoOllamaEntry = Join-Path $RepoRoot "ollama-bridge\server\index.mjs"
-if (Test-Path $RepoOllamaEntry) {
+$SameOllamaPath = ([System.IO.Path]::GetFullPath($RepoOllamaEntry) -ieq [System.IO.Path]::GetFullPath($OllamaEntry))
+if ((Test-Path $RepoOllamaEntry) -and (-not $SameOllamaPath)) {
   Copy-Item -Path $RepoOllamaEntry -Destination $OllamaEntry -Force
   Write-Host "[OK] Synced local ollama-bridge -> $OllamaEntry" -ForegroundColor Green
 } elseif (-not (Test-Path $OllamaEntry)) {

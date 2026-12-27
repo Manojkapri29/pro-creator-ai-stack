@@ -49,6 +49,7 @@ test("install-jarvis-pack.ps1 enforces zero-admin safety, backup, and BOM-free U
   assert.match(ps1, /@upstash\/context7-mcp@latest/);
   assert.match(ps1, /@modelcontextprotocol\/server-memory/);
   assert.match(ps1, /voicemode-mcp-launcher/);
+  assert.match(ps1, /GetFullPath\(\$RepoOllamaEntry\)\s+-ieq\s+\[System\.IO\.Path\]::GetFullPath\(\$OllamaEntry\)/, "Must guard against self-copy on re-run");
 
   // Windows PowerShell 5.1 reads BOM-less UTF-8 .ps1 files as Windows-1252,
   // where UTF-8 em-dash (E2 80 94) turns into a closing smart-quote (0x94) and breaks parsing.
