@@ -31,6 +31,7 @@ export function createOllamaBridgeServer(config = {}) {
   const BRIDGE_TOKEN = config.bridgeToken ?? process.env.BRIDGE_TOKEN ?? "";
   const ALLOW_FILE_READ =
     config.allowFileRead ?? /^(1|true|yes)$/i.test(process.env.ALLOW_FILE_READ || "");
+  const KEEPALIVE_MS = config.keepaliveMs ?? Number(process.env.BRIDGE_KEEPALIVE_MS || 15_000);
 
   async function ollama(path, body) {
     let res;
@@ -59,11 +60,18 @@ export function createOllamaBridgeServer(config = {}) {
     return usable[0].name;
   }
 
-  async function chat(model, prompt, system, options) {
+  async function chat(model, prompt, system, options, think) {
     const messages = [];
     if (system) messages.push({ role: "system", content: system });
     messages.push({ role: "user", content: prompt });
-    const out = await ollama("/api/chat", { model, messages, stream: false, ...(options && { options }) });
+    const payload = {
+      model,
+      messages,
+      stream: false,
+      ...(options && { options }),
+      ...(typeof think === "boolean" && { think }),
+    };
+    const out = await ollama("/api/chat", payload);
     return out.message?.content ?? "";
   }
 
@@ -87,10 +95,11 @@ export function createOllamaBridgeServer(config = {}) {
           prompt: { type: "string" },
           system: { type: "string", description: "Optional instructions for the model" },
           model: { type: "string", description: "Optional; defaults to an installed chat model" },
+          think: { type: "boolean", description: "Optional; set false to disable extended thinking for faster replies" },
         },
         required: ["prompt"],
       },
-      run: async (a) => chat(await pickModel(a.model), needText(a.prompt, "prompt"), a.system),
+      run: async (a) => chat(await pickModel(a.model), needText(a.prompt, "prompt"), a.system, undefined, a.think),
     },
   };
 
@@ -155,7 +164,7 @@ export function createOllamaBridgeServer(config = {}) {
           result: {
             protocolVersion,
             capabilities: { tools: {} },
-            serverInfo: { name: "ollama-bridge", version: "1.1.0" },
+            serverInfo: { name: "ollama-bridge", version: "1.2.0" },
           },
         },
       };
@@ -244,7 +253,7 @@ export function createOllamaBridgeServer(config = {}) {
     });
   }
 
-  return createServer(async (req, res) => {
+  const server = createServer(async (req, res) => {
     const url = new URL(req.url || "/", `http://${req.headers.host || "127.0.0.1"}`);
     const pathname = url.pathname.replace(/\/+$/, "") || "/";
 
@@ -337,6 +346,57 @@ export function createOllamaBridgeServer(config = {}) {
       return;
     }
 
+    const acceptsSse = typeof req.headers.accept === "string" && req.headers.accept.includes("text/event-stream");
+    if (
+      acceptsSse &&
+      payload &&
+      typeof payload === "object" &&
+      payload.id !== undefined &&
+      payload.method === "tools/call"
+    ) {
+      setCors(res);
+      res.writeHead(200, {
+        "Content-Type": "text/event-stream; charset=utf-8",
+        "Cache-Control": "no-cache, no-transform",
+        Connection: "keep-alive",
+        "X-Accel-Buffering": "no",
+      });
+      res.write(": connected\n\n");
+      let closed = false;
+      const timer = setInterval(() => {
+        if (!closed && !res.writableEnded) {
+          res.write(": keepalive\n\n");
+        }
+      }, KEEPALIVE_MS);
+      const cleanup = () => {
+        closed = true;
+        clearInterval(timer);
+      };
+      req.on("close", cleanup);
+      try {
+        const { response } = await handleRpc(payload);
+        cleanup();
+        if (!res.writableEnded) {
+          if (response) {
+            res.write(`event: message\ndata: ${JSON.stringify(response)}\n\n`);
+          }
+          res.end();
+        }
+      } catch (e) {
+        cleanup();
+        if (!res.writableEnded) {
+          const errPayload = {
+            jsonrpc: "2.0",
+            id: payload.id ?? null,
+            result: { content: [{ type: "text", text: e.message }], isError: true },
+          };
+          res.write(`event: message\ndata: ${JSON.stringify(errPayload)}\n\n`);
+          res.end();
+        }
+      }
+      return;
+    }
+
     const { response, sessionId } = await handleRpc(payload);
     if (!response) {
       setCors(res);
@@ -346,6 +406,8 @@ export function createOllamaBridgeServer(config = {}) {
     }
     writeJson(res, 200, response, sessionId ? { "Mcp-Session-Id": sessionId } : {});
   });
+  server.requestTimeout = 0;
+  return server;
 }
 
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);

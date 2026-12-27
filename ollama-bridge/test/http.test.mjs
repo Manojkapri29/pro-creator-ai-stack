@@ -202,3 +202,68 @@ test("Stdio MCP server (server/index.mjs) end-to-end", async (t) => {
   });
   assert.equal(ask.result.content[0].text, "Namaste! (llama3.2:latest received: namaste)");
 });
+
+test("Streamable HTTP SSE keepalive prevents idle timeouts on slow models", async (t) => {
+  let receivedThink = null;
+  const slowOllama = createServer((req, res) => {
+    if (req.url === "/api/tags") {
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ models: [{ name: "gemma4:12b-it-qat", size: 7200000000 }] }));
+      return;
+    }
+    if (req.url === "/api/chat") {
+      let body = "";
+      req.on("data", (c) => (body += c));
+      req.on("end", () => {
+        const parsed = JSON.parse(body);
+        receivedThink = parsed.think;
+        setTimeout(() => {
+          res.writeHead(200, { "Content-Type": "application/json" });
+          res.end(JSON.stringify({ message: { role: "assistant", content: "Namaste slow!" } }));
+        }, 120);
+      });
+      return;
+    }
+    res.writeHead(404);
+    res.end();
+  });
+  await new Promise((r) => slowOllama.listen(0, "127.0.0.1", r));
+  const { port: ollamaPort } = slowOllama.address();
+
+  const token = "sse-test-token";
+  const bridge = createOllamaBridgeServer({
+    ollamaUrl: `http://127.0.0.1:${ollamaPort}`,
+    bridgeToken: token,
+    keepaliveMs: 25,
+  });
+  await new Promise((r) => bridge.listen(0, "127.0.0.1", r));
+  const { port } = bridge.address();
+
+  t.after(async () => {
+    await new Promise((r) => bridge.close(r));
+    await new Promise((r) => slowOllama.close(r));
+  });
+
+  const res = await fetch(`http://127.0.0.1:${port}/mcp/${token}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
+    body: JSON.stringify({
+      jsonrpc: "2.0",
+      id: 9,
+      method: "tools/call",
+      params: { name: "ollama_ask", arguments: { prompt: "namaste", think: false } },
+    }),
+  });
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get("content-type") || "", /text\/event-stream/);
+  const sseText = await res.text();
+  assert.match(sseText, /: connected/);
+  assert.match(sseText, /: keepalive/);
+  const dataLine = sseText.split("\n").find((l) => l.startsWith("data: "));
+  assert.ok(dataLine, "Expected SSE data line");
+  const parsed = JSON.parse(dataLine.slice("data: ".length));
+  assert.equal(parsed.id, 9);
+  assert.equal(parsed.result.content[0].text, "Namaste slow!");
+  assert.equal(receivedThink, false);
+});
+
