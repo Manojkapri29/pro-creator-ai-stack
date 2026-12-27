@@ -31,3 +31,14 @@
 
 ## 3. One-Command Re-Bootstrap
 Run `/home/antigravity/tools/bootstrap_stack.sh` in any fresh Linux environment to reinstall the entire toolchain + all 11 GitHub repositories automatically.
+
+## 4. Antigravity Jarvis Pack (Eyes, Ears, Hands, Memory & Local AI — Zero-Admin)
+Located in [`jarvis-pack/`](jarvis-pack/README.md) and [`ollama-bridge/`](ollama-bridge/README.md):
+1. `CursorTouch/Windows-MCP` (`windows-mcp serve`) — Windows GUI eyes & hands (screen, click, type, apps)
+2. `wonderwhy-er/DesktopCommanderMCP` (`@wonderwhy-er/desktop-commander`) — Terminal & filesystem hands
+3. `microsoft/playwright-mcp` (`@playwright/mcp`) — Browser eyes & hands
+4. `upstash/context7` (`@upstash/context7-mcp`) — Live up-to-date library docs
+5. `modelcontextprotocol/servers` (`@modelcontextprotocol/server-memory`) — Persistent knowledge-graph memory
+6. `mbailey/voicemode` (`voice-mode`) — Optional local voice talk/listen MCP (`-WithVoice`)
+7. `ollama-bridge` — Local Ollama stdio + Streamable HTTP (SSE keepalive) MCP bridge
+

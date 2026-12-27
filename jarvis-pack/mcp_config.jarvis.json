@@ -1,0 +1,36 @@
+{
+  "mcpServers": {
+    "windows-mcp": {
+      "command": "uvx",
+      "args": ["windows-mcp", "serve"]
+    },
+    "desktop-commander": {
+      "command": "npx",
+      "args": ["-y", "@wonderwhy-er/desktop-commander@latest"]
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    },
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@latest"]
+    },
+    "memory": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory"]
+    },
+    "voicemode": {
+      "command": "uvx",
+      "args": ["--from", "voice-mode", "voicemode-mcp-launcher"],
+      "disabled": true
+    },
+    "ollama-bridge": {
+      "command": "node",
+      "args": ["C:\\Users\\<YOUR_USERNAME>\\ollama-bridge\\server\\index.mjs"],
+      "env": {
+        "OLLAMA_URL": "http://127.0.0.1:11434"
+      }
+    }
+  }
+}
