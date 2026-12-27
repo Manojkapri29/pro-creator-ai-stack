@@ -26,19 +26,21 @@ Normal Windows PowerShell kholein (*Run as Administrator nahi karna*) aur yeh pa
 
 ---
 
-## Connect in Antigravity Remote (30 Seconds)
+## Connect in Antigravity (2 Ways)
 
-1. PowerShell chalne par ek secret HTTPS URL automatically clipboard me copy ho jayega:
-   `https://<random>.trycloudflare.com/mcp/<secret-token>`
-2. Antigravity mein:
-   - Left sidebar → **Plugins** → **Add** → **Add MCP server** → **`+ Custom`**
-   - *(Agar `+ Custom` na dikhe to **Settings → General → Interface Layout** ko **Software Engineering** par switch karein)*
-   - **Name:** `jarvis-laptop`
-   - **URL:** Clipboard wala URL paste karke **Save** karein.
-3. Ek **New Chat** start karein aur test karein:
+### Way 1: Antigravity Web / Mobile / Cloud (Remote Agents — No `+ Custom` button needed!)
+Antigravity Web (`antigravity.google.com`) ke Plugins page par sirf Marketplace plugins dikhte hain (custom MCP button nahi hota). Isliye:
+1. PowerShell chalne par jo secret URL (`https://<random>.trycloudflare.com/mcp/<token>`) clipboard mein copy hua hai, use **Settings → Environment** (ya chat mein dikhne wale secure credential prompt) mein `JARVIS_BRIDGE_URL` ke naam se save karein.
+2. Isi chat mein bolein:
    - `Meri screen dekho aur batao kya khula hai`
-   - `Jo video screen par chal raha hai usko 4 frames capture karke dekho aur samjhao`
-   - `ollama_list_models se mere local models dikhao`
+   - `Screen par chal rahe video ke 4 frames capture karke dekho`
+   - `ollama_list_models se mere models dikhao`
+   *(Agent directly `client/jarvis-ctl.mjs` ke through aapke laptop bridge ko call karega — new chat ya Plugins button ki zaroorat nahi!)*
+
+### Way 2: Antigravity Desktop App (Native MCP Server)
+1. Pehle **Settings → General → Interface Layout** ko **Software Engineering** par set karein *(Knowledge Work layout mein MCP Servers hidden rehte hain)*.
+2. Phir **Plugins → Installed** kholein → niche **MCP Servers** tak scroll karein → **`Add MCP Server (+)`** → **`+ Custom`** click karein.
+3. Clipboard wala `https://<random>.trycloudflare.com/mcp/<token>` URL paste karein, Name `jarvis-laptop` dein, aur **Add** karein.
 
 ---
 

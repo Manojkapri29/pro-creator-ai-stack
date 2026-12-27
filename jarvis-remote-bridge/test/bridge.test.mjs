@@ -488,3 +488,28 @@ test("inspect_video degrades gracefully when YouTube captions or local ffmpeg ar
   assert.match(loc.result.content[0].text, /ffprobe\/ffmpeg is not installed/i);
   assert.match(loc.result.content[0].text, /watch_screen_video/);
 });
+
+test("jarvis-ctl client calls screen_capture over HTTP and saves JPEG image to disk", async (t) => {
+  const { invokeBridgeTool } = await import("../client/jarvis-ctl.mjs");
+  const outDir = await mkdtemp(join(tmpdir(), "jrb-cli-out-"));
+  const token = "cli-secret-token-321";
+  const bridge = createJarvisRemoteServer({
+    bridgeToken: token,
+    allowControl: false,
+    runPs: makeMockRunPs(),
+    onAudit: () => {},
+  });
+  await new Promise((r) => bridge.listen(0, "127.0.0.1", r));
+  const bridgeUrl = `http://127.0.0.1:${bridge.address().port}/mcp/${token}`;
+  t.after(async () => {
+    await new Promise((r) => bridge.close(r));
+    await rm(outDir, { recursive: true, force: true });
+  });
+
+  const out = await invokeBridgeTool({ bridgeUrl, name: "screen_capture", args: {}, outDir });
+  assert.equal(out.isError, false);
+  assert.equal(out.savedFiles.length, 1);
+  assert.match(out.texts[0], /YouTube - Google Chrome/);
+  const savedBytes = await readFile(out.savedFiles[0]);
+  assert.equal(savedBytes.toString("base64"), FAKE_JPEG_B64);
+});
