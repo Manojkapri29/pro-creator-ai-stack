@@ -20,7 +20,7 @@ $RawBase = "https://raw.githubusercontent.com/Manojkapri29/pro-creator-ai-stack/
 
 Write-Host ""
 Write-Host "==============================================================" -ForegroundColor Cyan
-Write-Host "  Antigravity JARVIS PACK — Zero-Admin Installer (Windows)" -ForegroundColor Cyan
+Write-Host "  Antigravity JARVIS PACK - Zero-Admin Installer (Windows)" -ForegroundColor Cyan
 Write-Host "  Eyes + Hands + Browser + Live Docs + Memory + Ollama (+Voice)" -ForegroundColor Cyan
 Write-Host "==============================================================" -ForegroundColor Cyan
 Write-Host ""
@@ -44,7 +44,7 @@ if (-not $NodeCmd -or -not $NpxCmd) {
 Write-Host "[OK] Node.js: $(& $NodeCmd -v) ($NodeCmd)" -ForegroundColor Green
 Write-Host "[OK] npx:     $NpxCmd" -ForegroundColor Green
 
-# 2. Locate or user-install uv/uvx (ZERO ADMIN — installs into %USERPROFILE%\.local\bin)
+# 2. Locate or user-install uv/uvx (ZERO ADMIN - installs into %USERPROFILE%\.local\bin)
 function Find-Uvx {
   $cmd = (Get-Command uvx.exe -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source -First 1)
   if ($cmd) { return $cmd }
@@ -70,7 +70,7 @@ if (-not $UvxCmd -and -not $SkipUvInstall) {
 if ($UvxCmd) {
   Write-Host "[OK] uvx:     $UvxCmd" -ForegroundColor Green
 } else {
-  Write-Host "[WARN] uvx nahi mila — windows-mcp aur voicemode disabled mark kiye jayenge jab tak uv install na ho." -ForegroundColor Yellow
+  Write-Host "[WARN] uvx nahi mila - windows-mcp aur voicemode disabled mark kiye jayenge jab tak uv install na ho." -ForegroundColor Yellow
 }
 
 # 3. Ensure local ollama-bridge stdio server exists in user folder

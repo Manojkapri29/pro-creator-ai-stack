@@ -49,4 +49,19 @@ test("install-jarvis-pack.ps1 enforces zero-admin safety, backup, and BOM-free U
   assert.match(ps1, /@upstash\/context7-mcp@latest/);
   assert.match(ps1, /@modelcontextprotocol\/server-memory/);
   assert.match(ps1, /voicemode-mcp-launcher/);
+
+  // Windows PowerShell 5.1 reads BOM-less UTF-8 .ps1 files as Windows-1252,
+  // where UTF-8 em-dash (E2 80 94) turns into a closing smart-quote (0x94) and breaks parsing.
+  for (const rel of [
+    "install-jarvis-pack.ps1",
+    "../ollama-bridge/start-remote-bridge.ps1",
+    "../ollama-bridge/setup-local-antigravity.ps1",
+  ]) {
+    const content = await readFile(join(ROOT, rel), "utf8");
+    assert.equal(
+      /[^\x00-\x7F]/.test(content),
+      false,
+      `${rel} must be pure ASCII for Windows PowerShell 5.1 compatibility`,
+    );
+  }
 });

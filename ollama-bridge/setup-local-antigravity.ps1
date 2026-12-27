@@ -1,5 +1,5 @@
 # Zero-Admin Local Antigravity Configurator (Desktop App / IDE / CLI)
-# Writes ONLY to %USERPROFILE%\.gemini\config\mcp_config.json — no Admin rights needed.
+# Writes ONLY to %USERPROFILE%\.gemini\config\mcp_config.json - no Admin rights needed.
 $ErrorActionPreference = "Stop"
 
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
