@@ -15,6 +15,7 @@ A complete, one-command open-source setup for **Data Analysts, Software Engineer
 | [`scripts/pro-stack`](./scripts/pro-stack) | Health-check CLI (`pro-stack check`, `pro-stack mcp`, `pro-stack bootstrap`) |
 | [`config/mcp_config.desktop.json`](./config/mcp_config.desktop.json) | Plug-and-play desktop MCP configuration (Blender MCP, Fetch, Git, Memory, Sequential Thinking, Filesystem) |
 | [`GITHUB_REPOS_INDEX.md`](./GITHUB_REPOS_INDEX.md) | Curated catalog of all 11 open-source GitHub repositories wired into this stack |
+| [`.agents/agents/`](./.agents/agents/) & [`dev-agents/`](./dev-agents/) | **8 Ready-to-Use Antigravity Software Development Agents** (`dev-lead`, `software-architect`, `frontend-engineer`, `backend-engineer`, `debugger-pro`, `qa-test-engineer`, `code-security-reviewer`, `devops-deployer`) + 1-line zero-admin global Windows installer |
 | [`jarvis-remote-bridge/`](./jarvis-remote-bridge/) | **1-Click Zero-Admin Remote Laptop MCP Bridge** (Screen Capture, Video Watching, Local Ollama & Opt-In Laptop Control for Antigravity Web/Cloud/Mobile via Cloudflare Tunnel) |
 | [`jarvis-pack/`](./jarvis-pack/) | Zero-Admin local Windows MCP pack (`windows-mcp`, `desktop-commander`, `playwright`, `context7`, `memory`, `ollama-bridge`) for Antigravity Desktop / IDE / CLI |
 | [`ollama-bridge/`](./ollama-bridge/) | Standalone zero-admin Streamable HTTP + stdio MCP bridge for local Ollama models |
