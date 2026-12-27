@@ -6,3 +6,6 @@ __pycache__/
 *.blend1
 media/
 node_modules/
+.bridge-token
+.cloudflared.log
+cloudflared.exe
