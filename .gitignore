@@ -9,3 +9,6 @@ node_modules/
 .bridge-token
 .cloudflared.log
 cloudflared.exe
+.pytest_cache/
+.venv/
+irc-traffic-counter/data/
