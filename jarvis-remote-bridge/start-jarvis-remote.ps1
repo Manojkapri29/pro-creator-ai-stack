@@ -160,7 +160,7 @@ if (Test-Path $TunnelLog) { Remove-Item $TunnelLog -Force }
 $CfProc = $null
 try {
   $CfProc = Start-Process -FilePath $Cloudflared `
-    -ArgumentList "tunnel", "--url", "http://127.0.0.1:$Port", "--no-autoupdate", "--logfile", "`"$TunnelLog`"" `
+    -ArgumentList "tunnel", "--protocol", "http2", "--url", "http://127.0.0.1:$Port", "--no-autoupdate", "--logfile", "`"$TunnelLog`"" `
     -PassThru -NoNewWindow
 
   $PublicBase = $null
