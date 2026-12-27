@@ -87,6 +87,45 @@ def create_app(data_dir: str | Path | None = None) -> FastAPI:
             "classes": IRC_CLASSES,
         }
 
+    @app.post("/api/system/browse")
+    def browse_local_paths(mode: str = Query(default="folder", pattern="^(folder|files)$")) -> dict[str, Any]:
+        """Open a native Windows/OS folder or video-file picker dialog for the Desktop App."""
+        import json as _json
+        import subprocess as _sp
+        import sys as _sys
+
+        if mode == "folder":
+            code = (
+                "import json, tkinter as tk; from tkinter import filedialog; "
+                "r = tk.Tk(); r.withdraw(); r.attributes('-topmost', True); "
+                "p = filedialog.askdirectory(title='Select CCTV Traffic Video Folder'); "
+                "r.destroy(); print(json.dumps([p] if p else []))"
+            )
+        else:
+            code = (
+                "import json, tkinter as tk; from tkinter import filedialog; "
+                "r = tk.Tk(); r.withdraw(); r.attributes('-topmost', True); "
+                "ps = filedialog.askopenfilenames(title='Select Traffic Survey Videos', "
+                "filetypes=[('Video Files', '*.mp4 *.avi *.mkv *.mov *.ts *.m4v'), ('All Files', '*.*')]); "
+                "r.destroy(); print(json.dumps(list(ps)))"
+            )
+        try:
+            proc = _sp.run([_sys.executable, "-c", code], capture_output=True, text=True, timeout=180)
+            if proc.returncode != 0 or not proc.stdout.strip():
+                raise HTTPException(
+                    status_code=501,
+                    detail="Native file picker unavailable in this environment; paste folder/file path manually.",
+                )
+            paths = _json.loads(proc.stdout.strip().splitlines()[-1])
+            return {"paths": paths}
+        except HTTPException:
+            raise
+        except Exception as exc:
+            raise HTTPException(
+                status_code=501,
+                detail=f"Native file picker unavailable ({exc}); paste folder/file path manually.",
+            ) from exc
+
     @app.get("/api/surveys")
     def list_surveys() -> dict[str, Any]:
         items = []

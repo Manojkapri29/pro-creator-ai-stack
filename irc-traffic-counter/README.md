@@ -16,11 +16,25 @@ A 100% offline, zero-admin Windows desktop web app built specifically for **Indi
 
 ---
 
-## 1-Line Zero-Admin Launch (Windows PowerShell — NO Admin Required)
+## 1-Line Native Windows Desktop App Install (Desktop Icon + Standalone App Window — NO Admin Needed)
 
-Normal Windows PowerShell kholein aur paste karein:
+Normal Windows PowerShell kholein aur paste karein — yeh aapke **Desktop & Start Menu par `IRC Traffic Counter` icon** install karke seedha standalone app khol dega:
 
-**With Ultralytics YOLO AI (Recommended for real highway CCTV):**
+**With Ultralytics YOLO AI (Recommended for real 60–100 hr highway CCTV):**
+```powershell
+[Net.ServicePointManager]::SecurityProtocol='Tls12'; $d="$env:USERPROFILE\IRC-Traffic-Counter"; mkdir $d -Force | Out-Null; iwr "https://raw.githubusercontent.com/Manojkapri29/pro-creator-ai-stack/main/irc-traffic-counter/install-desktop-app.ps1" -UseBasicParsing -OutFile "$d\install-desktop-app.ps1"; powershell -NoProfile -ExecutionPolicy Bypass -File "$d\install-desktop-app.ps1" -WithYolo
+```
+
+**Fast Instant Install (Lightweight — बिना PyTorch download, 1-click demo & motion mode):**
+```powershell
+[Net.ServicePointManager]::SecurityProtocol='Tls12'; $d="$env:USERPROFILE\IRC-Traffic-Counter"; mkdir $d -Force | Out-Null; iwr "https://raw.githubusercontent.com/Manojkapri29/pro-creator-ai-stack/main/irc-traffic-counter/install-desktop-app.ps1" -UseBasicParsing -OutFile "$d\install-desktop-app.ps1"; powershell -NoProfile -ExecutionPolicy Bypass -File "$d\install-desktop-app.ps1"
+```
+
+---
+
+## Alternative: Terminal / Browser Launch (start-irc-counter.ps1)
+
+**With Ultralytics YOLO AI:**
 ```powershell
 [Net.ServicePointManager]::SecurityProtocol='Tls12'; $d="$env:USERPROFILE\irc-traffic-counter"; mkdir $d -Force | Out-Null; iwr "https://raw.githubusercontent.com/Manojkapri29/pro-creator-ai-stack/main/irc-traffic-counter/start-irc-counter.ps1" -UseBasicParsing -OutFile "$d\start-irc-counter.ps1"; powershell -NoProfile -ExecutionPolicy Bypass -File "$d\start-irc-counter.ps1" -WithYolo
 ```

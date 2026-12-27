@@ -457,7 +457,13 @@
       </div>
 
       <div class="field">
-        <label for="ns-paths">Video Folder or File Paths (one per line) <span class="req">*</span></label>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+          <label for="ns-paths" style="margin-bottom:0;">Video Folder or File Paths (one per line) <span class="req">*</span></label>
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="btn-browse-folder" class="btn btn-secondary btn-xs">Browse Folder...</button>
+            <button type="button" id="btn-browse-files" class="btn btn-secondary btn-xs">Browse Videos...</button>
+          </div>
+        </div>
         <textarea id="ns-paths" name="source_paths" rows="3" required placeholder="D:\CCTV_Survey\Day1_NH27&#10;D:\CCTV_Survey\Day2_NH27&#10;or /path/to/clip_001.mp4"></textarea>
         <p class="field-hint">Supports folders or individual <code>.mp4</code>, <code>.avi</code>, <code>.mkv</code>, <code>.mov</code>, <code>.ts</code> files sorted chronologically.</p>
       </div>

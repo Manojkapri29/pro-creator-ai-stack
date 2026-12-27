@@ -77,10 +77,26 @@ def test_api_end_to_end_demo_qc_and_live_excel(tmp_path: Path):
     assert "MAV" in classes_in_raw
 
 
-def test_windows_launcher_is_pure_ascii_and_zero_admin():
-    ps1 = (APP_ROOT / "start-irc-counter.ps1").read_text(encoding="utf-8")
-    assert not ps1.startswith("\ufeff"), "Must not contain UTF-8 BOM"
-    assert all(ord(ch) < 128 for ch in ps1), "start-irc-counter.ps1 must be pure ASCII for Windows PowerShell 5.1"
-    assert "#Requires -RunAsAdministrator" not in ps1
-    assert "-Verb RunAs" not in ps1
-    assert "UTF8Encoding($false)" in ps1
+def test_windows_launcher_is_pure_ascii_and_zero_admin(tmp_path: Path):
+    for rel in ("start-irc-counter.ps1", "install-desktop-app.ps1", "desktop/launch-hidden.vbs"):
+        text = (APP_ROOT / rel).read_text(encoding="utf-8")
+        assert not text.startswith("\ufeff"), f"{rel} must not contain UTF-8 BOM"
+        assert all(ord(ch) < 128 for ch in text), f"{rel} must be pure ASCII for Windows PowerShell 5.1"
+        assert "#Requires -RunAsAdministrator" not in text
+        assert "-Verb RunAs" not in text
+
+    installer = (APP_ROOT / "install-desktop-app.ps1").read_text(encoding="utf-8")
+    assert "IRC Traffic Counter.lnk" in installer
+    assert "UTF8Encoding($false)" in installer
+
+    from desktop.desktop_app import pick_available_port
+    from desktop.make_icon import generate_ico
+
+    port = pick_available_port(preferred=0)
+    assert port > 0
+
+    ico_path = generate_ico(tmp_path / "test_icon.ico")
+    raw = ico_path.read_bytes()
+    assert raw[:6] == b"\x00\x00\x01\x00\x06\x00"  # ICO magic + 6 embedded PNG sizes
+    assert len(raw) > 2000
+

@@ -2171,6 +2171,31 @@ function setupEventListeners() {
     state.previewVisible = !state.previewVisible;
     syncPreviewStream();
   });
+
+  // Native Desktop App folder/file pickers
+  async function handleBrowseLocal(mode) {
+    const btn = mode === "folder" ? $("btn-browse-folder") : $("btn-browse-files");
+    if (!btn) return;
+    btn.disabled = true;
+    try {
+      const res = await fetch(`/api/system/browse?mode=${encodeURIComponent(mode)}`, { method: "POST" });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || "Browse unavailable");
+      if (Array.isArray(data.paths) && data.paths.length > 0) {
+        const box = $("ns-paths");
+        const existing = box.value.trim();
+        const added = data.paths.join("\n");
+        box.value = existing ? `${existing}\n${added}` : added;
+        showToast(`Added ${data.paths.length} path(s)`, "success");
+      }
+    } catch (err) {
+      showToast(err.message || "Paste folder path manually", "error");
+    } finally {
+      btn.disabled = false;
+    }
+  }
+  $("btn-browse-folder")?.addEventListener("click", () => handleBrowseLocal("folder"));
+  $("btn-browse-files")?.addEventListener("click", () => handleBrowseLocal("files"));
 }
 
 async function init() {
