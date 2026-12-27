@@ -92,7 +92,7 @@ function parseCliArgs(argv) {
 
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
-  const bridgeUrl = process.env.JARVIS_BRIDGE_URL || "";
+  const bridgeUrl = process.env.JARVIS_LAPTOP_URL || process.env.JARVIS_BRIDGE_URL || "";
   const { cmd, toolName, jsonArg, outDir } = parseCliArgs(process.argv);
 
   try {

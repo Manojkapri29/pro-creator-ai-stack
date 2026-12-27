@@ -83,9 +83,12 @@ public static class JrbScreen {
 "@
 [void][JrbScreen]::SetProcessDPIAware()
 
-$mode = if ($env:JRB_MODE) { $env:JRB_MODE } else { 'full' }
-$maxWidth = [int](if ($env:JRB_MAX_WIDTH) { $env:JRB_MAX_WIDTH } else { '1280' })
-$quality = [long](if ($env:JRB_QUALITY) { $env:JRB_QUALITY } else { '75' })
+$mode = 'full'
+if ($env:JRB_MODE) { $mode = $env:JRB_MODE }
+$maxWidth = 1280
+if ($env:JRB_MAX_WIDTH) { $maxWidth = [int]$env:JRB_MAX_WIDTH }
+$quality = [long]75
+if ($env:JRB_QUALITY) { $quality = [long]$env:JRB_QUALITY }
 
 $fg = [JrbScreen]::GetForegroundWindow()
 $sb = New-Object System.Text.StringBuilder 512

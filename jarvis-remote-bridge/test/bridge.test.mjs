@@ -427,6 +427,9 @@ test("start-jarvis-remote.ps1 enforces zero-admin safety and pure ASCII for Powe
   assert.doesNotMatch(ps1, /-Verb\s+RunAs/i, "Must never trigger UAC elevation");
   assert.match(ps1, /UTF8Encoding\(\$false\)/, "Must write BOM-free UTF-8 token file");
   assert.match(ps1, /trycloudflare\\\.com/, "Must extract Cloudflare Quick Tunnel URL");
+
+  const winMjs = await readFile(join(ROOT, "server", "windows.mjs"), "utf8");
+  assert.doesNotMatch(winMjs, /\[[a-z]+\]\(if\s*\(/i, "PowerShell 5.1 rejects [type](if (...)); use plain if assignment");
 });
 
 test("inspect_video degrades gracefully when YouTube captions or local ffmpeg are missing", async (t) => {
