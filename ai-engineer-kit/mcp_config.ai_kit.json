@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ai-engineer-kit": {
+      "command": "python3",
+      "args": ["/ABS/PATH/TO/pro-creator-ai-stack/ai-engineer-kit/mcp_server/server.py"]
+    }
+  }
+}

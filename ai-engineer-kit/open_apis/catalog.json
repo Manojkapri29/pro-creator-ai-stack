@@ -1,0 +1,278 @@
+{
+  "source_repo": "https://github.com/public-apis/public-apis",
+  "verified_on": "2026-12-31",
+  "no_key_open_apis": [
+    {
+      "id": "open_meteo_weather",
+      "name": "Open-Meteo Weather",
+      "category": "Weather & Geo",
+      "auth": "none",
+      "sample_url": "https://api.open-meteo.com/v1/forecast?latitude=28.61&longitude=77.21&current_weather=true",
+      "allowed_host": "api.open-meteo.com",
+      "use_case": "Live weather forecast & hourly data for any lat/lon"
+    },
+    {
+      "id": "open_meteo_geocoding",
+      "name": "Open-Meteo Geocoding",
+      "category": "Weather & Geo",
+      "auth": "none",
+      "sample_url": "https://geocoding-api.open-meteo.com/v1/search?name=Delhi&count=1",
+      "allowed_host": "geocoding-api.open-meteo.com",
+      "use_case": "City name to latitude/longitude lookup"
+    },
+    {
+      "id": "wttr_weather",
+      "name": "wttr.in Weather JSON",
+      "category": "Weather & Geo",
+      "auth": "none",
+      "sample_url": "https://wttr.in/Delhi?format=j1",
+      "allowed_host": "wttr.in",
+      "use_case": "Simple city weather JSON without coordinates"
+    },
+    {
+      "id": "india_pincode",
+      "name": "India Postal PIN Code API",
+      "category": "India & Travel",
+      "auth": "none",
+      "sample_url": "https://api.postalpincode.in/pincode/110001",
+      "allowed_host": "api.postalpincode.in",
+      "use_case": "Indian PIN code to post office, district, and state"
+    },
+    {
+      "id": "zippopotam",
+      "name": "Zippopotam Postal API",
+      "category": "India & Travel",
+      "auth": "none",
+      "sample_url": "https://api.zippopotam.us/in/110001",
+      "allowed_host": "api.zippopotam.us",
+      "use_case": "Global postal code lookup including India"
+    },
+    {
+      "id": "rest_countries",
+      "name": "REST Countries",
+      "category": "India & Travel",
+      "auth": "none",
+      "sample_url": "https://restcountries.com/v3.1/name/india?fields=name,capital,currencies,population",
+      "allowed_host": "restcountries.com",
+      "use_case": "Country facts, flags, currencies, population, capitals"
+    },
+    {
+      "id": "frankfurter_fx",
+      "name": "Frankfurter Exchange Rates",
+      "category": "Finance & Crypto",
+      "auth": "none",
+      "sample_url": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR,EUR",
+      "allowed_host": "api.frankfurter.dev",
+      "use_case": "Live & historical fiat currency conversion rates"
+    },
+    {
+      "id": "coingecko_price",
+      "name": "CoinGecko Simple Price",
+      "category": "Finance & Crypto",
+      "auth": "none",
+      "sample_url": "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=inr,usd",
+      "allowed_host": "api.coingecko.com",
+      "use_case": "Live crypto prices in INR, USD, and other currencies"
+    },
+    {
+      "id": "hackernews_algolia",
+      "name": "Hacker News Algolia Search",
+      "category": "Tech, News & AI",
+      "auth": "none",
+      "sample_url": "https://hn.algolia.com/api/v1/search?query=ai%20agent&hitsPerPage=2",
+      "allowed_host": "hn.algolia.com",
+      "use_case": "Search trending tech/AI stories and comments"
+    },
+    {
+      "id": "spaceflight_news",
+      "name": "Spaceflight News API",
+      "category": "Tech, News & AI",
+      "auth": "none",
+      "sample_url": "https://api.spaceflightnewsapi.net/v4/articles/?limit=2",
+      "allowed_host": "api.spaceflightnewsapi.net",
+      "use_case": "Latest space, rocket, and science news articles"
+    },
+    {
+      "id": "arxiv_search",
+      "name": "arXiv Research Papers API",
+      "category": "Tech, News & AI",
+      "auth": "none",
+      "sample_url": "https://arxiv.org/api/query?search_query=all:ai+agent&max_results=1",
+      "allowed_host": "arxiv.org",
+      "use_case": "Fetch latest AI/ML research paper abstracts and PDFs"
+    },
+    {
+      "id": "github_public",
+      "name": "GitHub Public REST API",
+      "category": "Tech, News & AI",
+      "auth": "none",
+      "sample_url": "https://api.github.com/repos/Manojkapri29/pro-creator-ai-stack",
+      "allowed_host": "api.github.com",
+      "use_case": "Public repo metadata, stars, releases, and issues"
+    },
+    {
+      "id": "wikipedia_summary",
+      "name": "Wikipedia REST Summary",
+      "category": "Knowledge & Education",
+      "auth": "none",
+      "sample_url": "https://en.wikipedia.org/api/rest_v1/page/summary/Artificial_intelligence",
+      "allowed_host": "en.wikipedia.org",
+      "use_case": "Clean encyclopedia summaries & thumbnails for RAG/chat apps"
+    },
+    {
+      "id": "open_library",
+      "name": "Open Library Books API",
+      "category": "Knowledge & Education",
+      "auth": "none",
+      "sample_url": "https://openlibrary.org/search.json?q=artificial+intelligence&limit=2",
+      "allowed_host": "openlibrary.org",
+      "use_case": "Search books, authors, covers, and ISBN metadata"
+    },
+    {
+      "id": "dictionary_api",
+      "name": "Free Dictionary API",
+      "category": "Knowledge & Education",
+      "auth": "none",
+      "sample_url": "https://api.dictionaryapi.dev/api/v2/entries/en/agent",
+      "allowed_host": "api.dictionaryapi.dev",
+      "use_case": "English word definitions, phonetics, audio, and synonyms"
+    },
+    {
+      "id": "universities_list",
+      "name": "Hipolabs Universities API",
+      "category": "Knowledge & Education",
+      "auth": "none",
+      "sample_url": "https://universities.hipolabs.com/search?country=India",
+      "allowed_host": "universities.hipolabs.com",
+      "use_case": "Search global & Indian universities with domains"
+    },
+    {
+      "id": "dummyjson_products",
+      "name": "DummyJSON Store & Mock API",
+      "category": "App Mocking & Utilities",
+      "auth": "none",
+      "sample_url": "https://dummyjson.com/products?limit=2",
+      "allowed_host": "dummyjson.com",
+      "use_case": "E-commerce products, carts, users, todos for frontend prototypes"
+    },
+    {
+      "id": "dummyjson_quotes",
+      "name": "DummyJSON Random Quotes",
+      "category": "App Mocking & Utilities",
+      "auth": "none",
+      "sample_url": "https://dummyjson.com/quotes/random",
+      "allowed_host": "dummyjson.com",
+      "use_case": "Random motivational & famous quotes (replaces dead quotable.io)"
+    },
+    {
+      "id": "jsonplaceholder",
+      "name": "JSONPlaceholder REST API",
+      "category": "App Mocking & Utilities",
+      "auth": "none",
+      "sample_url": "https://jsonplaceholder.typicode.com/posts?_limit=2",
+      "allowed_host": "jsonplaceholder.typicode.com",
+      "use_case": "Fake CRUD REST API for testing React/FastAPI clients"
+    },
+    {
+      "id": "random_user",
+      "name": "RandomUser Generator API",
+      "category": "App Mocking & Utilities",
+      "auth": "none",
+      "sample_url": "https://randomuser.me/api/",
+      "allowed_host": "randomuser.me",
+      "use_case": "Realistic mock user profiles & avatars"
+    },
+    {
+      "id": "qr_server",
+      "name": "QR Code Generator API",
+      "category": "App Mocking & Utilities",
+      "auth": "none",
+      "sample_url": "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=hello",
+      "allowed_host": "api.qrserver.com",
+      "use_case": "Instant QR code PNG images from any text/URL"
+    },
+    {
+      "id": "themealdb",
+      "name": "TheMealDB Recipes API",
+      "category": "Lifestyle & Fun",
+      "auth": "none",
+      "sample_url": "https://www.themealdb.com/api/json/v1/1/search.php?s=paneer",
+      "allowed_host": "www.themealdb.com",
+      "use_case": "Food recipes, ingredients, images, and YouTube links"
+    },
+    {
+      "id": "jokeapi_prog",
+      "name": "JokeAPI Programming Jokes",
+      "category": "Lifestyle & Fun",
+      "auth": "none",
+      "sample_url": "https://v2.jokeapi.dev/joke/Programming?type=single",
+      "allowed_host": "v2.jokeapi.dev",
+      "use_case": "Programming & general jokes JSON"
+    },
+    {
+      "id": "opentdb",
+      "name": "Open Trivia Database",
+      "category": "Lifestyle & Fun",
+      "auth": "none",
+      "sample_url": "https://opentdb.com/api.php?amount=1",
+      "allowed_host": "opentdb.com",
+      "use_case": "Quiz & trivia MCQs across tech, science, history"
+    }
+  ],
+  "free_tier_key_apis": [
+    {
+      "name": "Google AI Studio (Gemini API)",
+      "env_var": "GEMINI_API_KEY",
+      "signup_url": "https://aistudio.google.com/apikey",
+      "free_tier_note": "Official free tier for Gemini text, multimodal, embeddings & prototyping"
+    },
+    {
+      "name": "Groq Cloud (Fast Open-Weight LLMs)",
+      "env_var": "GROQ_API_KEY",
+      "signup_url": "https://console.groq.com/keys",
+      "free_tier_note": "Free rate-limited developer tier for fast open-weight LLMs & Whisper"
+    },
+    {
+      "name": "OpenRouter (:free Models)",
+      "env_var": "OPENROUTER_API_KEY",
+      "signup_url": "https://openrouter.ai/keys",
+      "free_tier_note": "Single OpenAI-compatible endpoint with rotating :free models"
+    },
+    {
+      "name": "GitHub Models (Free with GitHub Account)",
+      "env_var": "GITHUB_TOKEN",
+      "signup_url": "https://github.com/marketplace/models",
+      "free_tier_note": "Rate-limited free model playground using your own GitHub PAT"
+    },
+    {
+      "name": "Hugging Face Inference API",
+      "env_var": "HF_TOKEN",
+      "signup_url": "https://huggingface.co/settings/tokens",
+      "free_tier_note": "Free token for datasets, models, and limited serverless inference"
+    },
+    {
+      "name": "Cloudflare Workers AI",
+      "env_var": "CLOUDFLARE_API_TOKEN",
+      "signup_url": "https://dash.cloudflare.com/",
+      "free_tier_note": "Generous free daily neuron quota for open-source AI models"
+    },
+    {
+      "name": "OpenWeatherMap",
+      "env_var": "OPENWEATHER_API_KEY",
+      "signup_url": "https://openweathermap.org/api",
+      "free_tier_note": "Free tier for current weather & forecasts (if you want more than Open-Meteo)"
+    },
+    {
+      "name": "TMDB (Movies & TV)",
+      "env_var": "TMDB_API_KEY",
+      "signup_url": "https://www.themoviedb.org/settings/api",
+      "free_tier_note": "Free API key for movie posters, ratings, and trailers"
+    },
+    {
+      "name": "GNews (News Search)",
+      "env_var": "GNEWS_API_KEY",
+      "signup_url": "https://gnews.io/",
+      "free_tier_note": "Free developer tier for headline & topic news search"
+    }
+  ]
+}

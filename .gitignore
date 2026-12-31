@@ -12,3 +12,6 @@ cloudflared.exe
 .pytest_cache/
 .venv/
 irc-traffic-counter/data/
+*.db
+*.db-wal
+*.db-shm

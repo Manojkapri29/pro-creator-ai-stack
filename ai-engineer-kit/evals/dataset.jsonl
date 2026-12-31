@@ -1,0 +1,8 @@
+{"id": "rag_fastapi", "query": "How does FastAPI validate request schemas for AI APIs?", "expected_section": "REST API Engineering with FastAPI", "expected_keywords": ["Pydantic", "OpenAPI"], "must_cite": true}
+{"id": "rag_hybrid", "query": "How does Hybrid RAG combine BM25 and vector search?", "expected_section": "Hybrid RAG Architecture", "expected_keywords": ["BM25", "Reciprocal Rank Fusion"], "must_cite": true}
+{"id": "rag_langgraph", "query": "How do LangGraph agents prevent unsafe code execution and prompt injection?", "expected_section": "Stateful AI Agents with LangGraph", "expected_keywords": ["AST", "XML"], "must_cite": true}
+{"id": "rag_mcp_v2", "query": "What changed for FastMCP in mcp SDK v2?", "expected_section": "Model Context Protocol (MCP)", "expected_keywords": ["MCPServer", "ToolAnnotations"], "must_cite": true}
+{"id": "rag_evals", "query": "Why build a golden dataset before tuning prompts?", "expected_section": "Evaluation-Driven AI Development", "expected_keywords": ["dataset.jsonl", "latency"], "must_cite": true}
+{"id": "rag_antigravity_access", "query": "How can remote Antigravity access my Windows laptop and Chrome?", "expected_section": "Antigravity Laptop & Chrome Access", "expected_keywords": ["jarvis-remote-bridge", "jarvis-pack"], "must_cite": true}
+{"id": "tool_math", "query": "Calculate (125 * 4) + 50", "expected_section": null, "expected_keywords": ["550"], "must_cite": false}
+{"id": "tool_tokens", "query": "Count tokens: Build real AI agents with FastAPI, RAG, and MCP", "expected_section": null, "expected_keywords": ["tokens"], "must_cite": false}
