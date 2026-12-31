@@ -1,0 +1,16 @@
+services:
+  ai-engineer-os:
+    build:
+      context: ..
+      dockerfile: ai-engineer-os/Dockerfile
+    ports:
+      - "8080:8080"
+    volumes:
+      - ai_os_data:/data
+    environment:
+      - AI_OS_BRAIN_DB=/data/ai_os_brain.db
+      # Optional: pass your own free key to enhance mission blueprints
+      # - GEMINI_API_KEY=${GEMINI_API_KEY}
+
+volumes:
+  ai_os_data:

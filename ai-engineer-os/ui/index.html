@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>AI Engineer OS — Free Multi-Agent Studio</title>
+  <style>
+    :root {
+      --bg-light: #f6f7f9;
+      --bg-dark: #0e1116;
+      --surface-light: #ffffff;
+      --surface-dark: #161b22;
+      --border-light: #d8dee4;
+      --border-dark: #30363d;
+      --text-light: #1f2328;
+      --text-dark: #e6edf3;
+      --muted-light: #59636e;
+      --muted-dark: #9198a1;
+      --accent-light: #0f62fe;
+      --accent-dark: #6ea8ff;
+      --accent-text-light: #ffffff;
+      --accent-text-dark: #091322;
+      --ok-light: #1a7f37;
+      --ok-dark: #56d364;
+      --warn-light: #9a6700;
+      --warn-dark: #e3b341;
+      --bad-light: #cf222e;
+      --bad-dark: #ff7b72;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --border: var(--border-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --accent: var(--accent-light);
+      --accent-text: var(--accent-text-light);
+      --ok: var(--ok-light);
+      --warn: var(--warn-light);
+      --bad: var(--bad-light);
+
+      color-scheme: light dark;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --border: var(--border-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --accent: var(--accent-dark);
+        --accent-text: var(--accent-text-dark);
+        --ok: var(--ok-dark);
+        --warn: var(--warn-dark);
+        --bad: var(--bad-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-text: light-dark(var(--accent-text-light), var(--accent-text-dark));
+        --ok: light-dark(var(--ok-light), var(--ok-dark));
+        --warn: light-dark(var(--warn-light), var(--warn-dark));
+        --bad: light-dark(var(--bad-light), var(--bad-dark));
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      min-block-size: 100dvb;
+      line-height: 1.5;
+    }
+
+    .shell {
+      max-inline-size: 1120px;
+      margin-inline: auto;
+      padding: 1.5rem 1rem 3rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: safe center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border-block-end: 1px solid var(--border);
+      padding-block-end: 1rem;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      margin: 0.25rem 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .pill.ok { color: var(--ok); border-color: var(--ok); }
+    .pill.bad { color: var(--bad); border-color: var(--bad); }
+
+    .tablist {
+      display: flex;
+      overflow-x: auto;
+      gap: 0.25rem;
+      border-block-end: 1px solid var(--border);
+      scroll-snap-type: inline proximity;
+    }
+
+    .tablist [role="tab"] {
+      position: relative;
+      flex: none;
+      scroll-snap-align: start;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 0.7rem 0.95rem;
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .tablist [role="tab"][aria-selected="true"] {
+      color: var(--accent);
+    }
+
+    .tablist [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--accent);
+    }
+
+    .tablist [role="tab"]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .panels {
+      display: grid;
+    }
+
+    .panels > [role="tabpanel"] {
+      grid-area: 1 / 1;
+    }
+
+    .panel-inner {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.9rem;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input[type="text"], textarea, select {
+      inline-size: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.92rem;
+    }
+
+    textarea {
+      min-block-size: 110px;
+      resize: vertical;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: safe center;
+    }
+
+    button.btn {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 1rem;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    button.btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    button.btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .item-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.8rem;
+      background: var(--bg);
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .item-card h3 {
+      margin: 0;
+      font-size: 0.98rem;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      inline-size: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    th, td {
+      text-align: start;
+      padding: 0.45rem 0.65rem;
+      border-block-end: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th {
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    pre.out {
+      margin: 0;
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    a { color: var(--accent); }
+    ul.compact { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: 0.25rem; font-size: 0.86rem; }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand">
+        <h1>AI Engineer OS</h1>
+        <p>100% Free Multi-Agent Studio: Software Eng · AI/RAG/MCP · Data Science · Analytics · Quality Gate</p>
+      </div>
+      <div class="status-row" id="healthBadges">
+        <span class="pill">Checking stack…</span>
+      </div>
+    </header>
+
+    <div class="tablist" role="tablist" aria-label="AI Engineer OS Modules">
+      <button type="button" role="tab" id="tab-mission" aria-selected="true">Mission Control</button>
+      <button type="button" role="tab" id="tab-brain" aria-selected="false">Brain Memory</button>
+      <button type="button" role="tab" id="tab-data" aria-selected="false">Data Lab</button>
+      <button type="button" role="tab" id="tab-hub" aria-selected="false">Free Hub</button>
+      <button type="button" role="tab" id="tab-quality" aria-selected="false">Quality Gate</button>
+    </div>
+
+    <div class="panels">
+      <!-- Mission Control -->
+      <section role="tabpanel" id="panel-mission" aria-labelledby="tab-mission" tabindex="0">
+        <div class="panel-inner">
+          <div class="card">
+            <label for="missionGoal">Apna bada project ya engineering task likho (LangGraph 5-Agent Team plan karegi &amp; Brain mein save karegi)</label>
+            <textarea id="missionGoal" placeholder="Example: Build a SaaS app API with FastAPI, API keys, DuckDB sales analytics, ML churn prediction, and automated tests"></textarea>
+            <div class="btn-row">
+              <button type="button" class="btn primary" id="runMissionBtn">Dispatch AI Agent Team</button>
+              <label style="display:flex;align-items:center;gap:0.4rem;font-weight:500;">
+                <input type="checkbox" id="useLlmChk"> Enhance with Gemini (if GEMINI_API_KEY set)
+              </label>
+            </div>
+          </div>
+          <div id="missionOutput" class="card" hidden></div>
+        </div>
+      </section>
+
+      <!-- Brain Memory -->
+      <section role="tabpanel" id="panel-brain" aria-labelledby="tab-brain" hidden="until-found">
+        <div class="panel-inner">
+          <div class="card-grid">
+            <div class="card">
+              <label for="memTitle">Save new memory to Brain (SQLite FTS5)</label>
+              <input type="text" id="memTitle" placeholder="Title (e.g., FastAPI API Key Pattern)">
+              <select id="memKind">
+                <option value="note">Note</option>
+                <option value="architecture">Architecture</option>
+                <option value="snippet">Code Snippet</option>
+                <option value="bugfix">Bug Fix</option>
+              </select>
+              <textarea id="memContent" placeholder="Decision, reusable code, or insight…"></textarea>
+              <input type="text" id="memTags" placeholder="Tags comma-separated (e.g., fastapi, auth, rag)">
+              <div class="btn-row">
+                <button type="button" class="btn primary" id="saveMemBtn">Save Memory</button>
+              </div>
+            </div>
+            <div class="card">
+              <label for="brainQuery">Search Brain Memory (FTS5 BM25)</label>
+              <div class="btn-row">
+                <input type="text" id="brainQuery" placeholder="Search missions, notes, bugs…">
+                <button type="button" class="btn" id="searchBrainBtn">Search</button>
+              </div>
+              <div id="brainList" class="panel-inner"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Data Lab -->
+      <section role="tabpanel" id="panel-data" aria-labelledby="tab-data" hidden="until-found">
+        <div class="panel-inner">
+          <div class="card">
+            <div class="btn-row" style="justify-content:space-between;">
+              <label for="csvInput">CSV Dataset (Pandas Profiling · DuckDB SQL · scikit-learn ML)</label>
+              <button type="button" class="btn" id="loadSampleBtn">Load Sample CSV</button>
+            </div>
+            <textarea id="csvInput" placeholder="Paste CSV rows here or click Load Sample CSV"></textarea>
+            <div class="card-grid">
+              <div>
+                <label for="sqlInput">DuckDB Read-Only SQL (table name: <code>data</code>)</label>
+                <input type="text" id="sqlInput" value="SELECT channel, COUNT(*) AS rows, ROUND(SUM(revenue), 0) AS total_revenue FROM data GROUP BY channel ORDER BY total_revenue DESC">
+              </div>
+              <div>
+                <label for="targetCol">Target Column for scikit-learn Baseline ML</label>
+                <input type="text" id="targetCol" value="revenue">
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn primary" id="profileBtn">Profile Data</button>
+              <button type="button" class="btn" id="sqlBtn">Run DuckDB SQL</button>
+              <button type="button" class="btn" id="trainBtn">Train Baseline ML</button>
+            </div>
+          </div>
+          <div id="dataOutput" class="card" hidden></div>
+        </div>
+      </section>
+
+      <!-- Free Hub -->
+      <section role="tabpanel" id="panel-hub" aria-labelledby="tab-hub" hidden="until-found">
+        <div class="panel-inner">
+          <div class="card">
+            <label for="hubQuery">Search Free Ecosystem (Hugging Face · GitHub · 24 Zero-Key Open APIs)</label>
+            <div class="btn-row">
+              <input type="text" id="hubQuery" value="agent" placeholder="e.g., rag, agent, weather, hindi">
+              <button type="button" class="btn primary" id="hfModelsBtn">HF Models</button>
+              <button type="button" class="btn" id="hfDatasetsBtn">HF Datasets</button>
+              <button type="button" class="btn" id="ghSearchBtn">GitHub Repos</button>
+              <button type="button" class="btn" id="openApisBtn">Zero-Key Open APIs</button>
+            </div>
+          </div>
+          <div id="hubOutput" class="card-grid"></div>
+        </div>
+      </section>
+
+      <!-- Quality Gate -->
+      <section role="tabpanel" id="panel-quality" aria-labelledby="tab-quality" hidden="until-found">
+        <div class="panel-inner">
+          <div class="card">
+            <label for="codeInput">Paste Python code to audit (syntax · eval/exec/shell=True · bare except · leaked secrets)</label>
+            <textarea id="codeInput">def compute(x, y):
+    return x + y</textarea>
+            <div class="btn-row">
+              <button type="button" class="btn primary" id="auditBtn">Run Quality Gate</button>
+            </div>
+          </div>
+          <div id="auditOutput" class="card" hidden></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const el = (tag, attrs = {}, text = "") => {
+      const node = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (k === "class") node.className = v;
+        else node.setAttribute(k, String(v));
+      }
+      if (text !== "") node.textContent = text;
+      return node;
+    };
+
+    // Accessible Tabs (selection follows click/arrow keys)
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+
+    function activateTab(selectedTab, focusTab = false) {
+      tabs.forEach((tab, idx) => {
+        const active = tab === selectedTab;
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+        tab.tabIndex = active ? 0 : -1;
+        const panel = panels[idx];
+        if (active) {
+          panel.removeAttribute("hidden");
+          panel.tabIndex = 0;
+        } else {
+          panel.setAttribute("hidden", "until-found");
+          panel.removeAttribute("tabindex");
+        }
+      });
+      if (focusTab) selectedTab.focus();
+      selectedTab.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.tabIndex = idx === 0 ? 0 : -1;
+      tab.addEventListener("click", () => activateTab(tab));
+      tab.addEventListener("keydown", (e) => {
+        let next = idx;
+        if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+        else if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = tabs.length - 1;
+        else return;
+        e.preventDefault();
+        activateTab(tabs[next], true);
+      });
+    });
+
+    panels.forEach((panel, idx) => {
+      panel.addEventListener("beforematch", () => activateTab(tabs[idx]));
+    });
+
+    async function apiJson(url, options = {}) {
+      const res = await fetch(url, {
+        headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+        ...options,
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || data.error || `HTTP ${res.status}`);
+      return data;
+    }
+
+    async function loadHealth() {
+      const box = document.getElementById("healthBadges");
+      box.replaceChildren();
+      try {
+        const h = await apiJson("/api/health");
+        box.append(
+          el("span", { class: "pill ok" }, `Online v${h.version}`),
+          el("span", { class: "pill" }, `${h.agents.length} Specialist Agents`),
+          el("span", { class: "pill" }, `${h.brain.total_memories} Brain Memories`),
+          el("span", { class: "pill" }, h.llm_enhanced_ready ? "Gemini Enhanced" : "100% Free Local Mode")
+        );
+      } catch (err) {
+        box.append(el("span", { class: "pill bad" }, `Health error: ${err.message}`));
+      }
+    }
+
+    // Mission Control
+    document.getElementById("runMissionBtn").addEventListener("click", async () => {
+      const goal = document.getElementById("missionGoal").value.trim();
+      const out = document.getElementById("missionOutput");
+      if (!goal) return;
+      out.hidden = false;
+      out.replaceChildren(el("p", { class: "meta" }, "Dispatching LangGraph agent team…"));
+      try {
+        const res = await apiJson("/api/mission", {
+          method: "POST",
+          body: JSON.stringify({ goal, use_llm: document.getElementById("useLlmChk").checked }),
+        });
+        const grid = el("div", { class: "card-grid" });
+        for (const ws of res.workstreams) {
+          const card = el("div", { class: "item-card" });
+          card.append(
+            el("h3", {}, `${ws.step}. ${ws.title}`),
+            el("div", { class: "meta" }, `Tools: ${ws.tools.join(", ")}`)
+          );
+          const ul = el("ul", { class: "compact" });
+          for (const d of ws.deliverables) ul.append(el("li", {}, d));
+          card.append(ul);
+          grid.append(card);
+        }
+        out.replaceChildren(
+          el("h3", {}, "Executive Mission Plan"),
+          el("p", {}, res.executive_summary),
+          grid
+        );
+        loadHealth();
+        loadBrain();
+      } catch (err) {
+        out.replaceChildren(el("p", { class: "pill bad" }, err.message));
+      }
+    });
+
+    // Brain Memory
+    async function loadBrain(q = "") {
+      const list = document.getElementById("brainList");
+      list.replaceChildren(el("p", { class: "meta" }, "Loading…"));
+      try {
+        const data = await apiJson(`/api/brain?q=${encodeURIComponent(q)}&limit=12`);
+        list.replaceChildren();
+        if (!data.items.length) {
+          list.append(el("p", { class: "meta" }, "No memories yet. Save a note or run a Mission!"));
+          return;
+        }
+        for (const item of data.items) {
+          const card = el("div", { class: "item-card" });
+          card.append(
+            el("h3", {}, item.title),
+            el("div", { class: "meta" }, `[${item.kind}] ${item.tags.join(", ")}`),
+            el("p", { style: "margin:0;font-size:0.86rem;" }, item.content)
+          );
+          const del = el("button", { type: "button", class: "btn" }, "Delete");
+          del.style.justifySelf = "start";
+          del.addEventListener("click", async () => {
+            await apiJson(`/api/brain/${encodeURIComponent(item.id)}`, { method: "DELETE" });
+            loadBrain(document.getElementById("brainQuery").value);
+            loadHealth();
+          });
+          card.append(del);
+          list.append(card);
+        }
+      } catch (err) {
+        list.replaceChildren(el("p", { class: "pill bad" }, err.message));
+      }
+    }
+
+    document.getElementById("saveMemBtn").addEventListener("click", async () => {
+      const title = document.getElementById("memTitle").value.trim();
+      const content = document.getElementById("memContent").value.trim();
+      const kind = document.getElementById("memKind").value;
+      const tags = document.getElementById("memTags").value.split(",").map(s => s.trim()).filter(Boolean);
+      if (!title || !content) return;
+      await apiJson("/api/brain", { method: "POST", body: JSON.stringify({ title, content, kind, tags }) });
+      document.getElementById("memTitle").value = "";
+      document.getElementById("memContent").value = "";
+      document.getElementById("memTags").value = "";
+      loadBrain();
+      loadHealth();
+    });
+
+    document.getElementById("searchBrainBtn").addEventListener("click", () => {
+      loadBrain(document.getElementById("brainQuery").value);
+    });
+
+    // Data Lab
+    function renderTable(rows, columns) {
+      const wrap = el("div", { class: "table-wrap" });
+      const table = el("table");
+      const thead = el("thead");
+      const trH = el("tr");
+      for (const c of columns) trH.append(el("th", {}, c));
+      thead.append(trH);
+      const tbody = el("tbody");
+      for (const r of rows) {
+        const tr = el("tr");
+        for (const c of columns) tr.append(el("td", {}, r[c] ?? ""));
+        tbody.append(tr);
+      }
+      table.append(thead, tbody);
+      wrap.append(table);
+      return wrap;
+    }
+
+    document.getElementById("loadSampleBtn").addEventListener("click", async () => {
+      const s = await apiJson("/api/data/sample");
+      document.getElementById("csvInput").value = s.csv_text;
+    });
+
+    document.getElementById("profileBtn").addEventListener("click", async () => {
+      const out = document.getElementById("dataOutput");
+      out.hidden = false;
+      try {
+        const p = await apiJson("/api/data/profile", {
+          method: "POST",
+          body: JSON.stringify({ csv_text: document.getElementById("csvInput").value }),
+        });
+        out.replaceChildren(
+          el("h3", {}, `Profile: ${p.rows} rows × ${p.columns} cols (duplicates: ${p.duplicate_rows})`),
+          renderTable(p.column_profiles, ["name", "dtype", "missing_pct", "unique", "mean", "median", "iqr_outliers"])
+        );
+      } catch (err) {
+        out.replaceChildren(el("p", { class: "pill bad" }, err.message));
+      }
+    });
+
+    document.getElementById("sqlBtn").addEventListener("click", async () => {
+      const out = document.getElementById("dataOutput");
+      out.hidden = false;
+      try {
+        const r = await apiJson("/api/data/sql", {
+          method: "POST",
+          body: JSON.stringify({
+            csv_text: document.getElementById("csvInput").value,
+            sql: document.getElementById("sqlInput").value,
+          }),
+        });
+        out.replaceChildren(el("h3", {}, `DuckDB SQL Result (${r.row_count} rows)`), renderTable(r.rows, r.columns));
+      } catch (err) {
+        out.replaceChildren(el("p", { class: "pill bad" }, err.message));
+      }
+    });
+
+    document.getElementById("trainBtn").addEventListener("click", async () => {
+      const out = document.getElementById("dataOutput");
+      out.hidden = false;
+      try {
+        const m = await apiJson("/api/data/train", {
+          method: "POST",
+          body: JSON.stringify({
+            csv_text: document.getElementById("csvInput").value,
+            target_col: document.getElementById("targetCol").value.trim(),
+          }),
+        });
+        out.replaceChildren(
+          el("h3", {}, `Baseline ${m.model} (${m.task})`),
+          el("pre", { class: "out" }, JSON.stringify(m, null, 2))
+        );
+      } catch (err) {
+        out.replaceChildren(el("p", { class: "pill bad" }, err.message));
+      }
+    });
+
+    // Free Hub
+    async function loadHub(url, mode) {
+      const out = document.getElementById("hubOutput");
+      out.replaceChildren(el("p", { class: "meta" }, "Fetching free ecosystem…"));
+      try {
+        const data = await apiJson(url);
+        out.replaceChildren();
+        const items = mode === "open-apis" ? data.no_key_open_apis : data.items;
+        if (!items || !items.length) {
+          out.append(el("p", { class: "meta" }, data.error || "No results found."));
+          return;
+        }
+        for (const item of items) {
+          const card = el("div", { class: "item-card" });
+          if (mode === "open-apis") {
+            const link = el("a", { href: item.sample_url, target: "_blank", rel: "noopener noreferrer" }, item.sample_url);
+            card.append(
+              el("h3", {}, item.name),
+              el("div", { class: "meta" }, `${item.category} · Zero Key`),
+              el("p", { style: "margin:0;font-size:0.84rem;" }, item.use_case),
+              link
+            );
+          } else {
+            const title = item.id || item.name;
+            const link = el("a", { href: item.url, target: "_blank", rel: "noopener noreferrer" }, "Open →");
+            const metaText = mode === "github"
+              ? `⭐ ${item.stars} · ${item.language} · ${item.license}`
+              : `${item.pipeline_tag || "dataset"} · ↓ ${item.downloads} · ♥ ${item.likes}`;
+            card.append(
+              el("h3", {}, title),
+              el("div", { class: "meta" }, metaText),
+              item.description ? el("p", { style: "margin:0;font-size:0.84rem;" }, item.description) : "",
+              link
+            );
+          }
+          out.append(card);
+        }
+      } catch (err) {
+        out.replaceChildren(el("p", { class: "pill bad" }, err.message));
+      }
+    }
+
+    document.getElementById("hfModelsBtn").addEventListener("click", () => loadHub(`/api/hub/hf?kind=models&q=${encodeURIComponent(document.getElementById("hubQuery").value)}`, "hf"));
+    document.getElementById("hfDatasetsBtn").addEventListener("click", () => loadHub(`/api/hub/hf?kind=datasets&q=${encodeURIComponent(document.getElementById("hubQuery").value)}`, "hf"));
+    document.getElementById("ghSearchBtn").addEventListener("click", () => loadHub(`/api/hub/github?q=${encodeURIComponent(document.getElementById("hubQuery").value)}`, "github"));
+    document.getElementById("openApisBtn").addEventListener("click", () => loadHub(`/api/hub/open-apis?q=${encodeURIComponent(document.getElementById("hubQuery").value)}`, "open-apis"));
+
+    // Quality Gate
+    document.getElementById("auditBtn").addEventListener("click", async () => {
+      const out = document.getElementById("auditOutput");
+      out.hidden = false;
+      try {
+        const res = await apiJson("/api/quality/audit", {
+          method: "POST",
+          body: JSON.stringify({ code: document.getElementById("codeInput").value }),
+        });
+        const badge = el("span", { class: `pill ${res.passed ? "ok" : "bad"}` }, `${res.passed ? "PASS" : "BLOCKED"} · Score ${res.score}/100`);
+        out.replaceChildren(badge);
+        if (!res.findings.length) {
+          out.append(el("p", { class: "meta" }, "Zero syntax errors, risky calls, or secret leaks found."));
+        } else {
+          for (const f of res.findings) {
+            out.append(el("div", { class: "item-card" }, `[${f.severity.toUpperCase()}] Line ${f.line} (${f.rule}): ${f.message}`));
+          }
+        }
+      } catch (err) {
+        out.replaceChildren(el("p", { class: "pill bad" }, err.message));
+      }
+    });
+
+    loadHealth();
+    loadBrain();
+  </script>
+</body>
+</html>
